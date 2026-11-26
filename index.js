@@ -1,78 +1,78 @@
-const nomeLanchonete = 'LancheTech'
-let perguntaInicial
+let nome = prompt("Qual o seu nome: ");
+// RF01.1 Armazenar o nome do cliente.
+let numPedido = Number(prompt("Qual o numero do pedido"));
+// RF01.2 Armazenar o número identificador do pedido.
+const nomeLanchonete = "LancheTech";
+// RF01.3 Armazenar o nome da lanchonete.
+let nomeProduto = prompt("Qual o nome do produto: ");
+// RF01.4 Armazenar o produto inicialmente solicitado.
+let preco = Number(prompt("Qual o preço do produto: "));
+// RF01.5 Armazenar o preço unitário e a quantidade
+let quantidade = Number(prompt("Qual a quantidade: "));
+//exibir no console
+const subtotal = preco * quantidade;
+let taxaEmbalagem = 2;
 
-let nomeCliente
-let nomeProduto
-let quantidadeProduto
-let numPedido
-let precoProduto
+let estoqueInicial = 20;
+let estoqueFinal = estoqueInicial - quantidade;
+let statusPedido;
+//RF03.1 e RF03.2
+if (quantidade <= 0 && quantidade > estoqueInicial) {
+  statusPedido = false;
+} else {
+  statusPedido = true;
+} //RF03.3 e RF03.4 e RF03.5
+let valorTotalDesconto;
+if (statusPedido == true && subtotal >= 100) {
+  valorTotalDesconto = subtotal * 1.1;
+} else if (statusPedido == true && subtotal >= 50 && subtotal < 100) {
+  valorTotalDesconto = subtotal * 1.05;
+} else {
+  console.log("não ganha desconto");
+  valorTotalDesconto = -subtotal;
+}
 
-const taxaEmbalagem = 2
-const estoqueInicial = 20
-let estoqueFinal
-let statusPedido = null
-
-let valorSubtotal
-let valorTotal
-
-
-do {
-    perguntaInicial = Number(prompt(`${nomeLanchonete}\n1- Fazer pedido\n2- Status do pedido\n3- Sair`))
-
-    if (perguntaInicial === 1) { // Validação de pedido
-        nomeCliente = prompt('Digite seu nome: ')
-        nomeProduto = prompt('Digite o nome do produto: ')
-        quantidadeProduto = Number(prompt('Quantidade do produto: '))
-        numPedido = Number(prompt('Número do pedido: '))
-        precoProduto = Number(prompt('Preço do produto: '))
-        estoqueFinal = estoqueInicial - quantidadeProduto
-        valorSubtotal = precoProduto * quantidadeProduto
-        valorTotal = valorSubtotal + taxaEmbalagem
-        statusPedido = 'Em andamento'
-
-    if (precoProduto <= 0 || quantidadeProduto <= 0) { // Validação de preço e quantidade
-        alert('Tente novamente! Preço ou quantidade inválidos.')
-        statusPedido = 'Cancelado'
-
-    }
-
-    if (estoqueInicial < quantidadeProduto) { // Validação de estoque
-        alert('Tente novamente! Estoque insuficiente.')
-        statusPedido = 'Cancelado'
-
-    }
-
-    if (valorSubtotal >= 100) { // Validação de desconto 10%
-        valorTotal = (valorSubtotal * 0.9) + taxaEmbalagem
-
-    } else if (valorSubtotal >= 50 && valorSubtotal < 100) { // Validação de desconto 5%
-        valorTotal = (valorSubtotal * 0.95) + taxaEmbalagem
-
-    }
-    } else if (perguntaInicial === 2) { // Validação de status do pedido
-        alert(`=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\nStatus do pedido: ${statusPedido}\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=`)
-    }
-
-    if (statusPedido === 'Cancelado') {
-        alert(`=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\nPedido cancelado!\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=`)
-
-    } else if (statusPedido === 'Em andamento') {
-    alert(`=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-    ${nomeLanchonete}
-    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-    Cliente: ${nomeCliente}
-    Pedido: #${numPedido}
-    Produto: ${nomeProduto}
-    Preço: R$${precoProduto.toFixed(2)}
-    Quantidade: ${quantidadeProduto}
-    Taxa de Embalagem: R$${taxaEmbalagem}
-    Estoque Restante: ${estoqueFinal}
-    Valor Subtotal: R$${valorSubtotal.toFixed(2)}
-    Desconto aplicado: R$${(valorSubtotal - (valorTotal - taxaEmbalagem)).toFixed(2)}
-    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-    Total: R$${valorTotal.toFixed(2)}
-    =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=`)
-
-    }
-
-} while (perguntaInicial !== 3)
+if (statusPedido) {
+  valorTotal = subtotal - valorTotalDesconto + taxaEmbalagem;
+  //Mostrar para usuario é no final (saida)
+  console.log("Cliente: ", nome);
+  console.log("Numero: ", numPedido);
+  console.log("Produto: ", nomeProduto);
+  console.log("Preço unitario: R$", preco);
+  console.log("Quantidade: ", quantidade);
+  console.log("Estoque restante: ", estoqueFinal);
+  console.log("Valor Total: R$", valorTotal.toFixed(2));
+} else {
+  console.log("Pedido recusado");
+}
+// if(condicao){ // SE
+//   console.log("Pedido recusado");
+// } else if(condicao) { // SENÃO SE
+//   console.log("Pedido recusado");
+// } else { //SENÃO (Se tudo der falso)
+// console.log("Pedido recusado");
+// }
+// Exemplos
+// let produtos = [] //array vazio
+// produtos = ["Sanduiche",4,"Hamburguer",true, "Coxinha","Suco"]
+// let tamanho = produtos.length // tamanho 4
+// console.log(produtos[2])
+// let pizzas = [
+//   {
+//     id: 1,
+//     sabor: "4 Queijos",
+//     estoque: 10,
+//     tamanhos: ["Grande", "média", "brotinho"],
+//   },
+//   {
+//     id: 2,
+//     sabor: "Marguerita",
+//     estoque: 8,
+//     tamanhos: ["Grande"],
+//   }
+// ]
+// let condicao = 1
+// while (condicao < 5) {
+//   console.log("Mostrar valor")
+//   condicao++
+// }
